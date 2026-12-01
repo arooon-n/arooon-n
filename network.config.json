@@ -4,7 +4,7 @@
   "subtitle": "Designer, developer, software engineer.",
   "meta": "Dept. of AI, Amrita Vishwa Vidyapeetham  /  Chennai + Coimbatore",
   "bio": ": \"hello world\" ing",
-  "repoTotal": 36,
+  "repoTotal": 50,
   "cursors": ["UI/UX", "Frontend", "SEO", "AI + Data"],
   "statement": {
     "lines": [
@@ -27,8 +27,8 @@
       "domain": "heldygo.com",
       "url": "https://heldygo.com",
       "image": "heldygo.jpg",
-      "seoTitle": "HeldyFarm Foods LLP | Healthy Millet Snacks Manufacturing",
-      "seoDesc": "Discover HeldyFarm Foods - a women-led millet snacks manufacturer in Hyderabad. We offer bulk manufacturing and white labeling services for nutritious, healthy snacks.",
+      "seoTitle": "Millet Snacks Manufacturer & Food Packing | HeldyFarm Foods",
+      "seoDesc": "Women-led millet snacks manufacturer in Hyderabad, Telangana. Bulk manufacturing, white labeling and contract food packing in 500 g, 1 kg and custom packs.",
       "alt": "heldygo.com, the website for HeldyFarm Foods, a millet snack manufacturer. Design, build and SEO, shown with its search result title and description."
     },
     {
@@ -57,6 +57,10 @@
     [
       { "slug": "gesture", "art": "hand", "title": "Gesture Mouse", "phone": "Gesture", "repo": "Gesture_Controlled_Virtual_Mouse_using_ESP32", "date": "2024", "accent": "#FFA36B", "desc": "Moves the cursor with hand gestures over an ESP32 video feed.", "tech": "Python  OpenCV  ESP32" },
       { "slug": "hybrid", "art": "forecast", "title": "Hybrid Forecasting", "phone": "Hybrid", "repo": "Hybrid-Statistical-DeepLearning-Model", "date": "2026", "accent": "#C7E36B", "desc": "IEEE-format team study comparing SARIMA, Holt-Winters, LSTM and GRU on household power, and proposing two hybrid models.", "tech": "SARIMA  Holt-Winters  LSTM  GRU" }
+    ],
+    [
+      { "slug": "guardian", "art": "shield", "title": "Supply Chain Guardian", "phone": "Guardian", "repo": "demo-vulernable-app", "date": "2026", "accent": "#FF6B6B", "desc": "Finds vulnerable dependencies, checks whether the code actually reaches them, plans the fix, and proves it in a sandbox after a human approves.", "tech": "Python  Node.js  Docker" },
+      { "slug": "goaldigger", "art": "pitch", "title": "Goal Digger", "phone": "Goal Digger", "repo": "streetsoccer", "date": "2026", "accent": "#8AD4FF", "desc": "Offline 3D football for Android: bot matches, cup and league, 60 draw-the-pass levels.", "tech": "Godot  GDScript  Shaders" }
     ]
   ],
   "smallCards": [
@@ -70,7 +74,7 @@
     ["fastapi:FastAPI", "supabase:Supabase", "postgresql:Postgres", "mysql:MySQL", "docker:Docker", "vercel:Vercel", "render:Render", "cloudinary:Cloudinary", "git:Git", "github:GitHub", "githubactions:Actions"],
     ["#AI + Data:2", "python:Python", "tensorflow:TensorFlow", "pytorch:PyTorch", "keras:Keras", "scikitlearn:Scikit", "numpy:NumPy", "pandas:pandas", "opencv:OpenCV", "jupyter:Jupyter"],
     ["ollama:Ollama", "googlegemini:Gemini", "apachespark:Spark", "apachekafka:Kafka", "apachehadoop:Hadoop", "streamlit:Streamlit", "plotly:Plotly", "!return:4"],
-    ["#Systems:1.5", "openjdk:Java", "c:C", "scala:Scala", "espressif:ESP32", "!space:5.5"]
+    ["#Systems:1.5", "openjdk:Java", "c:C", "scala:Scala", "espressif:ESP32", "godotengine:Godot", "!space:4.5"]
   ],
   "aliases": {
     "NUMBAT-TfL-OR": "TFL NUMBAT OPTIMISER",
@@ -81,7 +85,9 @@
     "literature-mining-hydrogen-storage-alloys": "HYDROGEN LITERATURE MINER",
     "realtime_emotion_detection_using_CNN": "EMOTION DETECTION CNN",
     "ML_Model_for_predicting_protein_protein_interaction": "PROTEIN INTERACTION ML",
-    "SmartRoute-ADMM": "SMARTROUTE ADMM"
+    "SmartRoute-ADMM": "SMARTROUTE ADMM",
+    "streetsoccer": "GOAL DIGGER",
+    "demo-vulernable-app": "GUARDIAN DEMO APP"
   },
   "otherStops": [
     { "title": "WiseEnergy", "repo": "WiseEnergy", "desc": "Next.js and TypeScript app" },

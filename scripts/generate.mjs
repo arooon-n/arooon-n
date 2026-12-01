@@ -407,6 +407,60 @@ const ART = {
       `<g class="mv"><circle r="6.5" fill="${c}" stroke="${INK.canvas}" stroke-width="2"/><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#fp"/></animateMotion></g>`;
     return { out, css: '' };
   },
+  // Flagged dependencies get fixed one by one; once all pass, the shield verifies. Shape changes, not just colour.
+  shield(x, y, w, h, c) {
+    const n = 5, gap = 12, rowH = (h - gap * (n - 1)) / n, rowW = Math.round(w * 0.64);
+    const ok = '#7FD9A0';
+    let out = '', css = '';
+    for (let i = 0; i < n; i++) {
+      const ry = y + i * (rowH + gap), cy = ry + rowH / 2, ix = x + rowW - 20;
+      const at = 14 + i * 13;
+      out += `<rect x="${x}" y="${ry.toFixed(1)}" width="${rowW}" height="${rowH.toFixed(1)}" rx="8" fill="#1C1F26" stroke="${INK.line}" stroke-width="1.5"/>` +
+        `<rect x="${x + 14}" y="${(cy - 6).toFixed(1)}" width="12" height="12" rx="3" fill="none" stroke="${INK.muted}" stroke-width="2"/>` +
+        `<rect x="${x + 36}" y="${(cy - 3).toFixed(1)}" width="${[74, 56, 66, 84, 60][i]}" height="6" rx="3" fill="#F2F4F7" fill-opacity=".8"/>` +
+        `<g class="q q${i}"><circle cx="${ix}" cy="${cy.toFixed(1)}" r="9" fill="${c}"/><path d="M${ix} ${(cy - 4.5).toFixed(1)}V${(cy + 0.5).toFixed(1)}M${ix} ${(cy + 4).toFixed(1)}v.01" stroke="#14161B" stroke-width="2.6" stroke-linecap="round"/></g>` +
+        `<g class="k k${i}"><circle cx="${ix}" cy="${cy.toFixed(1)}" r="9" fill="${ok}"/><path d="M${ix - 4} ${cy.toFixed(1)}l2.8 2.8 5.2-5.6" fill="none" stroke="#14161B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+      css += `@keyframes q${i}{0%,${at}%{opacity:1}${at + 1}%,91%{opacity:0}92%,100%{opacity:1}}@keyframes k${i}{0%,${at}%{opacity:0}${at + 1}%,91%{opacity:1}92%,100%{opacity:0}}.q${i}{animation-name:q${i}}.k${i}{animation-name:k${i}}`;
+    }
+    const sx = x + rowW + (w - rowW) / 2, sy = y + h / 2, s = Math.min((w - rowW - 16) / 72, 1.5);
+    const shield = 'M0-46L36-33V0C36 24 20 38 0 48C-20 38-36 24-36 0V-33Z';
+    out += `<g transform="translate(${sx.toFixed(1)} ${sy.toFixed(1)}) scale(${s.toFixed(2)})">` +
+      `<path d="${shield}" fill="none" stroke="${INK.muted}" stroke-width="2.5" stroke-dasharray="5 5" stroke-linejoin="round"/>` +
+      `<g class="v"><path d="${shield}" fill="${ok}" fill-opacity=".18" stroke="${ok}" stroke-width="3" stroke-linejoin="round"/><path d="M-14 0l9 9 19-20" fill="none" stroke="${ok}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
+    css += '.q,.k,.v{animation-duration:7s;animation-timing-function:steps(1);animation-iteration-count:infinite}.v{animation-name:v}@keyframes v{0%,77%{opacity:0}78%,91%{opacity:1}92%,100%{opacity:0}}' +
+      `${STILL}{.q{animation:none;opacity:0}.k,.v{animation:none;opacity:1}}`;
+    return { out, css };
+  },
+  // A 5-a-side pitch: a drawn pass runs through the team and into the net.
+  pitch(x, y, w, h, c) {
+    const m = 11, fx = x + m, fy = y + 5, fw = w - 2 * m, fh = h - 10;
+    const p = (a, b) => [+(fx + a * fw).toFixed(1), +(fy + b * fh).toFixed(1)];
+    let out = `<defs><clipPath id="ac"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/></clipPath></defs><g clip-path="url(#ac)">`;
+    for (let i = 0; i < 10; i++) out += `<rect x="${(x + (i * w) / 10).toFixed(1)}" y="${y}" width="${(w / 10 + 0.5).toFixed(1)}" height="${h}" fill="${i % 2 ? '#1A2B21' : '#1E3226'}"/>`;
+    out += '</g>';
+    const line = `fill="none" stroke="#F2F4F7" stroke-opacity=".5" stroke-width="2"`;
+    const bw = fw * 0.15, bh = fh * 0.56, gw = fw * 0.055, gh = fh * 0.3;
+    out += `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" ${line}/><path d="M${fx + fw / 2} ${fy}V${fy + fh}" ${line}/><circle cx="${fx + fw / 2}" cy="${fy + fh / 2}" r="${(fh * 0.2).toFixed(1)}" ${line}/>` +
+      [0, 1].map((side) => {
+        const ex = side ? fx + fw : fx, dir = side ? -1 : 1;
+        return `<path d="M${ex} ${(fy + (fh - bh) / 2).toFixed(1)}h${(dir * bw).toFixed(1)}v${bh.toFixed(1)}h${(-dir * bw).toFixed(1)}" ${line}/><path d="M${ex} ${(fy + (fh - gh) / 2).toFixed(1)}h${(dir * gw).toFixed(1)}v${gh.toFixed(1)}h${(-dir * gw).toFixed(1)}" ${line}/>`;
+      }).join('');
+    const net = { x: fx + fw, y: fy + fh * 0.38, w: m - 3, h: fh * 0.24 };
+    out += `<rect x="${net.x}" y="${net.y.toFixed(1)}" width="${net.w}" height="${net.h.toFixed(1)}" fill="none" stroke="#F2F4F7" stroke-width="1.5"/>` +
+      `<rect class="ng" x="${net.x}" y="${net.y.toFixed(1)}" width="${net.w}" height="${net.h.toFixed(1)}" fill="${c}"/>`;
+    const team = [[0.04, 0.5], [0.24, 0.24], [0.3, 0.78], [0.52, 0.5], [0.72, 0.2]];
+    const rival = [[0.95, 0.66], [0.8, 0.7], [0.64, 0.3], [0.44, 0.84], [0.6, 0.62]];
+    rival.forEach((q) => { const [a, b] = p(...q); out += `<circle cx="${a}" cy="${b}" r="5.5" fill="#14161B" stroke="#F2F4F7" stroke-width="2"/>`; });
+    team.forEach((q) => { const [a, b] = p(...q); out += `<circle cx="${a}" cy="${b}" r="6" fill="${c}" stroke="#14161B" stroke-width="1.5"/>`; });
+    const [a, b, d, g] = [p(0.3, 0.78), p(0.52, 0.5), p(0.72, 0.2), p(1, 0.5)];
+    const pass = `M${a}Q${p(0.34, 0.5)} ${b}Q${p(0.56, 0.22)} ${d}Q${p(0.94, 0.14)} ${g}`;
+    out += `<path id="gp" d="${pass}" fill="none" stroke="#F2F4F7" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>` +
+      `<g class="mv"><circle r="4.5" fill="#F2F4F7" stroke="#14161B" stroke-width="1.5"/><animateMotion dur="4s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.78;1"><mpath href="#gp"/></animateMotion></g>` +
+      `<circle class="bs" cx="${(net.x + net.w / 2).toFixed(1)}" cy="${g[1]}" r="4.5" fill="#F2F4F7" stroke="#14161B" stroke-width="1.5"/>`;
+    const css = '.ng{opacity:0;animation:ng 4s steps(1) infinite}@keyframes ng{0%,77%{opacity:0}78%,99%{opacity:.55}}.bs{display:none}' +
+      `${STILL}{.ng{animation:none}.bs{display:inline}}`;
+    return { out, css };
+  },
 };
 
 // ---------------------------------------------------------------- bento cards
@@ -654,10 +708,9 @@ async function getStats() {
   const token = process.env.GITHUB_TOKEN;
   // This endpoint only ever returns public repos: no private name can reach the board.
   const repos = await getJson(`https://api.github.com/users/${cfg.user}/repos?per_page=100&sort=pushed&type=owner`, token);
-  const hasProfileRepo = repos.some((r) => r.name.toLowerCase() === cfg.user.toLowerCase());
-  const pub = repos.length - (hasProfileRepo ? 1 : 0);
+  const pub = repos.length;
   const own = repos.filter((r) => !r.fork && !r.private && r.name.toLowerCase() !== cfg.user.toLowerCase());
-  const label = { 'Jupyter Notebook': 'NOTEBOOK', TypeScript: 'TYPESCRIPT', JavaScript: 'JAVASCRIPT' };
+  const label = { 'Jupyter Notebook': 'NOTEBOOK', TypeScript: 'TYPESCRIPT', JavaScript: 'JAVASCRIPT', GDScript: 'GDSCRIPT' };
   const recent = own.slice(0, 4).map((r) => ({ name: cfg.aliases[r.name] ?? r.name.toUpperCase().replace(/_/g, ' '), when: fmtDay(r.pushed_at), lang: label[r.language] ?? (r.language ?? 'REPORT').toUpperCase() }));
   const tally = {};
   own.forEach((r) => { if (r.language) { const k = label[r.language] ?? r.language.toUpperCase(); tally[k] = (tally[k] ?? 0) + 1; } });
@@ -667,9 +720,10 @@ async function getStats() {
   const activeDays = days.filter((d) => d.count > 0).length;
   const weeks = [];
   days.forEach((d, i) => { if (i % 7 === 0) weeks.push({ date: d.date, count: 0 }); weeks.at(-1).count += d.count; });
-  // The profile repo is scaffolding, not a project, so it is left out of every count. Without a token the
-  // total comes from the config: making a repo public then moves it from private to public and the total holds.
-  const fullTotal = total === null ? cfg.repoTotal : total - (hasProfileRepo ? 1 : 0);
+  // Counts match the Repositories tab on GitHub, profile repo included, so the numbers agree with what visitors
+  // see there. The profile repo is still never listed as a project. Without a token the total comes from the
+  // config: making a repo public then moves it from private to public and the total holds.
+  const fullTotal = total === null ? cfg.repoTotal : total;
   const publicRepos = own.map((r) => ({ name: r.name, url: r.html_url, desc: r.description }));
   return { publicRepos, total: Math.max(fullTotal, pub), pub, recent, topLangs, contributions, activeDays, weeks, updated: fmtDay(new Date().toISOString()) };
 }
@@ -752,7 +806,7 @@ ${cfg.contacts.map((c) => `- [${c.name}](${c.url}): ${c.value}`).join('\n')}
 `;
 }
 // These illustrations need room, so their cards take the wide slot in a bento row.
-const WIDE_ART = new Set(['network', 'candles', 'route', 'forecast']);
+const WIDE_ART = new Set(['network', 'candles', 'route', 'forecast', 'shield']);
 
 // ---------------------------------------------------------------- build
 const stats = await getStats();

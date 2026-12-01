@@ -27,7 +27,9 @@
 <a href="https://github.com/arooon-n/SmartRoute-ADMM"><img src="assets/card-smartroute.svg" alt="SmartRoute-ADMM. Bus scheduling and route management, using hierarchical ADMM to allocate fleet resources around demand. Built with Python, ADMM, GIS." width="64.2%"></a>
 <a href="https://github.com/arooon-n/literature-mining-hydrogen-storage-alloys"><img src="assets/card-hydrogen.svg" alt="Hydrogen Miner. Pulls alloy data out of research PDFs using a local LLM. Built with Ollama, PyMuPDF, FastAPI." width="34%"></a><br>
 <a href="https://github.com/arooon-n/Gesture_Controlled_Virtual_Mouse_using_ESP32"><img src="assets/card-gesture.svg" alt="Gesture Mouse. Moves the cursor with hand gestures over an ESP32 video feed. Built with Python, OpenCV, ESP32." width="34%"></a>
-<a href="https://github.com/arooon-n/Hybrid-Statistical-DeepLearning-Model"><img src="assets/card-hybrid.svg" alt="Hybrid Forecasting. IEEE-format team study comparing SARIMA, Holt-Winters, LSTM and GRU on household power, and proposing two hybrid models. Built with SARIMA, Holt-Winters, LSTM, GRU." width="64.2%"></a>
+<a href="https://github.com/arooon-n/Hybrid-Statistical-DeepLearning-Model"><img src="assets/card-hybrid.svg" alt="Hybrid Forecasting. IEEE-format team study comparing SARIMA, Holt-Winters, LSTM and GRU on household power, and proposing two hybrid models. Built with SARIMA, Holt-Winters, LSTM, GRU." width="64.2%"></a><br>
+<a href="https://github.com/arooon-n/demo-vulernable-app"><img src="assets/card-guardian.svg" alt="Supply Chain Guardian. Finds vulnerable dependencies, checks whether the code actually reaches them, plans the fix, and proves it in a sandbox after a human approves. Built with Python, Node.js, Docker." width="64.2%"></a>
+<a href="https://github.com/arooon-n/streetsoccer"><img src="assets/card-goaldigger.svg" alt="Goal Digger. Offline 3D football for Android: bot matches, cup and league, 60 draw-the-pass levels. Built with Godot, GDScript, Shaders." width="34%"></a>
 </p>
 
 <p align="center">
@@ -37,11 +39,11 @@
 </p>
 
 <p align="center">
-<img src="assets/keyboard.svg" alt="Tech stack, drawn as a keyboard: Figma, Canva, Photoshop, SEO, React, Next.js, TypeScript, JavaScript, HTML5, CSS, Tailwind, Motion, Vite, Expo, shadcn/ui, Node.js, Express, FastAPI, Supabase, Postgres, MySQL, Docker, Vercel, Render, Cloudinary, Git, GitHub, Actions, Python, TensorFlow, PyTorch, Keras, Scikit, NumPy, pandas, OpenCV, Jupyter, Ollama, Gemini, Spark, Kafka, Hadoop, Streamlit, Plotly, Java, C, Scala, ESP32." width="100%">
+<img src="assets/keyboard.svg" alt="Tech stack, drawn as a keyboard: Figma, Canva, Photoshop, SEO, React, Next.js, TypeScript, JavaScript, HTML5, CSS, Tailwind, Motion, Vite, Expo, shadcn/ui, Node.js, Express, FastAPI, Supabase, Postgres, MySQL, Docker, Vercel, Render, Cloudinary, Git, GitHub, Actions, Python, TensorFlow, PyTorch, Keras, Scikit, NumPy, pandas, OpenCV, Jupyter, Ollama, Gemini, Spark, Kafka, Hadoop, Streamlit, Plotly, Java, C, Scala, ESP32, Godot." width="100%">
 </p>
 
 <p align="center">
-<img src="assets/departures.svg" alt="Live departure board, updated weekly. Latest public pushes: DEMO-VULERNABLE-APP on 24 NOV, STREETSOCCER on 19 NOV, TFL NUMBAT OPTIMISER on 13 OCT, METRO FREQUENCY OPTIMISER on 23 SEP. 152 contributions in the last 12 months across 50 active days. 36 repositories, 25 public." width="100%">
+<img src="assets/departures.svg" alt="Live departure board, updated weekly. Latest public pushes: GUARDIAN DEMO APP on 24 NOV, GOAL DIGGER on 19 NOV, TFL NUMBAT OPTIMISER on 13 OCT, METRO FREQUENCY OPTIMISER on 23 SEP. 157 contributions in the last 12 months across 52 active days. 50 repositories, 26 public." width="100%">
 </p>
 
 <details>
@@ -51,7 +53,7 @@ I design websites, build what runs behind them, and make sure people can actuall
 
 **Live websites**
 
-- [heldygo.com](https://heldygo.com): HeldyFarm Foods LLP | Healthy Millet Snacks Manufacturing
+- [heldygo.com](https://heldygo.com): Millet Snacks Manufacturer & Food Packing | HeldyFarm Foods
 - [hightechinteriors.in](https://hightechinteriors.in): Hightech Interiors | Interior Designers in Kannur, Kerala — Homes, Kitchens & Offices
 
 **Public projects**
@@ -64,6 +66,8 @@ I design websites, build what runs behind them, and make sure people can actuall
 - [Hydrogen Miner](https://github.com/arooon-n/literature-mining-hydrogen-storage-alloys): Pulls alloy data out of research PDFs using a local LLM.
 - [Gesture Mouse](https://github.com/arooon-n/Gesture_Controlled_Virtual_Mouse_using_ESP32): Moves the cursor with hand gestures over an ESP32 video feed.
 - [Hybrid Forecasting](https://github.com/arooon-n/Hybrid-Statistical-DeepLearning-Model): IEEE-format team study comparing SARIMA, Holt-Winters, LSTM and GRU on household power, and proposing two hybrid models.
+- [Supply Chain Guardian](https://github.com/arooon-n/demo-vulernable-app): Finds vulnerable dependencies, checks whether the code actually reaches them, plans the fix, and proves it in a sandbox after a human approves.
+- [Goal Digger](https://github.com/arooon-n/streetsoccer): Offline 3D football for Android: bot matches, cup and league, 60 draw-the-pass levels.
 - [UniTrade](https://github.com/arooon-n/UniTrade): Marketplace platform built for university students.
 - [Amrita DormDash](https://github.com/arooon-n/Amrita_DormDash_UI_Design): UI design for campus canteen and store ordering.
 - [WiseEnergy](https://github.com/arooon-n/WiseEnergy): Next.js and TypeScript app
@@ -78,12 +82,10 @@ I design websites, build what runs behind them, and make sure people can actuall
 - [Emotion Detection](https://github.com/arooon-n/realtime_emotion_detection_using_CNN): real-time emotion recognition with a CNN
 - [Protein Interaction ML](https://github.com/arooon-n/ML_Model_for_predicting_protein_protein_interaction): predicting protein-protein interactions
 - [Hangman in Jack](https://github.com/arooon-n/Hangman_Game_in_Jack): Hangman written in the Jack language
-- [demo vulernable app](https://github.com/arooon-n/demo-vulernable-app)
-- [streetsoccer](https://github.com/arooon-n/streetsoccer): vibe-coded football game - full matches with bots, story style plays, custom teams and practice arena
 
 **Tech stack**
 
-Figma, Canva, Photoshop, SEO, React, Next.js, TypeScript, JavaScript, HTML5, CSS, Tailwind, Motion, Vite, Expo, shadcn/ui, Node.js, Express, FastAPI, Supabase, Postgres, MySQL, Docker, Vercel, Render, Cloudinary, Git, GitHub, Actions, Python, TensorFlow, PyTorch, Keras, Scikit, NumPy, pandas, OpenCV, Jupyter, Ollama, Gemini, Spark, Kafka, Hadoop, Streamlit, Plotly, Java, C, Scala, ESP32
+Figma, Canva, Photoshop, SEO, React, Next.js, TypeScript, JavaScript, HTML5, CSS, Tailwind, Motion, Vite, Expo, shadcn/ui, Node.js, Express, FastAPI, Supabase, Postgres, MySQL, Docker, Vercel, Render, Cloudinary, Git, GitHub, Actions, Python, TensorFlow, PyTorch, Keras, Scikit, NumPy, pandas, OpenCV, Jupyter, Ollama, Gemini, Spark, Kafka, Hadoop, Streamlit, Plotly, Java, C, Scala, ESP32, Godot
 
 **Contact**
 
