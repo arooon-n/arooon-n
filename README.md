@@ -43,7 +43,7 @@
 </p>
 
 <p align="center">
-<img src="assets/departures.svg" alt="Live departure board, updated weekly. Latest public pushes: GUARDIAN DEMO APP on 24 NOV, GOAL DIGGER on 19 NOV, TFL NUMBAT OPTIMISER on 13 OCT, METRO FREQUENCY OPTIMISER on 23 SEP. 167 contributions in the last 12 months across 56 active days. 50 repositories, 26 public." width="100%">
+<img src="assets/departures.svg" alt="Live departure board, updated weekly. Latest public pushes: GUARDIAN DEMO APP on 24 NOV, GOAL DIGGER on 19 NOV, TFL NUMBAT OPTIMISER on 13 OCT, METRO FREQUENCY OPTIMISER on 23 SEP. 177 contributions in the last 12 months across 59 active days. 50 repositories, 26 public." width="100%">
 </p>
 
 <details>
